@@ -17,7 +17,7 @@ accord.
 
 L'outil sert à **déboguer la production** — comprendre une structure, suivre
 un flux, diagnostiquer un incident. Il ne sert ni à évaluer la qualité des
-données, ni à sortir des données de santé : Copilot est cadré pour refuser
+données, ni à sortir des données de sensibles : Copilot est cadré pour refuser
 (voir « Le cadre »).
 
 ## Lancer
@@ -87,9 +87,9 @@ zone de la fenêtre des comptes le montre et le règle ; ce qui y est affiché
 est ce qui sera enregistré.
 
 - Un compte qui n'a pas le sien suit le **prompt par défaut**, le plus strict
-  (ni données de santé, ni identités, ni qualité des données — voir « Le
+  (ni données de sensibles, ni identités, ni qualité des données — voir « Le
   cadre »). « ↺ Prompt par défaut » le remet dans la zone.
-- On le **renforce** pour une base qui porte des données de santé, on
+- On le **renforce** pour une base qui porte des données de sensibles, on
   l'**allège** pour une base qui n'en porte pas. 5 000 signes au plus.
 - « 👁 Message complet… » montre ce que Copilot recevra : ton prompt, puis le
   **mode d'emploi de l'outil** (forme des demandes, actions, règles), qui ne se
@@ -193,7 +193,7 @@ venv\Scripts\python.exe -m inspectdb.coffre creer --pour <id> --dossier <où>
    **📦 Connaissances** (exporter ou importer un paquet, voir plus bas).
    Elle se consulte sans ouvrir de session.
 
-## Le cadre : déboguer la production, sans données de santé
+## Le cadre : déboguer la production, sans données sensibles
 
 Le **prompt système par défaut** — celui d'un compte qui n'a pas le sien (voir
 « Gérer les comptes ») — pose à chaque conversation un **cadre qui s'impose à
@@ -205,14 +205,14 @@ tout**, y compris à la directive et aux consignes injectées :
   **qualité des données** : ni complétude, ni taux de valeurs vides ou
   aberrantes, ni doublons, ni conformité, ni score, ni bilan. Une mesure n'est
   permise que pour prouver un lien ou cerner un dysfonctionnement précis.
-- **Données de santé.** Aucune demande ne doit faire parvenir à Copilot des
-  données de santé ni l'identité de personnes, patients comme professionnels.
+- **Données de sensibles.** Aucune demande ne doit faire parvenir à Copilot des
+  données de sensibles ni l'identité de personnes, patients comme professionnels.
   Il travaille sur le catalogue et sur des agrégats ; un échantillon ne se
   demande que s'il est indispensable (`TOP 5`, colonnes techniques, motif à
   l'appui) ; jamais de `SELECT *` à l'aveugle. Une table ou une colonne qui
   porte de telles données est marquée **sensible** dans la mémoire.
 - **Refus.** Si la demande revient à évaluer la qualité des données, ou exige
-  de lui montrer des données de santé ou des identités, Copilot **refuse** :
+  de lui montrer des données de sensibles ou des identités, Copilot **refuse** :
   aucune requête, une phrase pour le dire, et — s'il ne reste rien à faire
   dans le cadre — un compte rendu qui commence par « REFUS : hors cadre ».
 
@@ -370,7 +370,7 @@ donne lui-même, relevé au catalogue, fait partie de la mémoire.
 ## Garde-fous
 
 - **Le cadre** : débogage de la production, pas de qualité des données, pas
-  de données de santé ni d'identités chez Copilot — il prime sur la directive
+  de données sansibles ni d'identités chez Copilot — il prime sur la directive
   (voir « Le cadre »).
 - **Le coffre** : les comptes d'accès y sont chiffrés, liés au poste ; un mot
   de passe enregistré ne se relit plus dans l'outil, et ni l'URL ni le login
@@ -504,7 +504,7 @@ est restreint — voir [`LICENSE`](LICENSE) (Business Source License 1.1).
 
 | Vous êtes… | |
 |---|---|
-| Un **établissement de santé**, pour votre propre fonctionnement | ✅ Usage libre et gratuit |
+| Un **établissement sensible**, pour votre propre fonctionnement | ✅ Usage libre et gratuit |
 | Un particulier, un chercheur, un enseignant | ✅ Usage libre |
 | Une **ESN**, un intégrateur, un éditeur | 🔴 Licence commerciale requise |
 
