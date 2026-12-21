@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+.env
+# La mémoire des instances et leurs sessions portent la structure des bases et
+# les échanges avec Copilot.
+instances/
+sessions/
+# Le profil Edge porte la session Microsoft 365.
+profils_navigateur/
+# Le coffre des comptes d'accès et son fichier clé : faits pour UN poste, ils
+# ne vont jamais au dépôt. (Le lanceur, lui, ne porte aucun secret.)
+coffre/
+# Projet distinct, avec son propre dépôt.
+I.V.A-main/
